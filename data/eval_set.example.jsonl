@@ -1,0 +1,3 @@
+{"case_id": "case_001", "question": "What is the support hotline service time?", "reference_answer": "The standard support hotline service time is 08:30-20:00.", "reference_doc_ids": ["support_hotline_guide"], "tags": ["smoke"]}
+{"case_id": "case_002", "question": "How quickly should a follow-up ticket be handled?", "reference_answer": "Follow-up tickets should be handled within 30 minutes.", "reference_doc_ids": ["ticket_handling_guide"], "tags": ["smoke"]}
+

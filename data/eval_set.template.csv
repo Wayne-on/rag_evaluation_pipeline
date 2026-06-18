@@ -1,0 +1,3 @@
+case_id,question,reference_answer,reference_doc_ids,reference_contexts,tags,enabled
+case_001,What is the support hotline service time?,The standard support hotline service time is 08:30-20:00.,support_hotline_guide,,smoke,true
+

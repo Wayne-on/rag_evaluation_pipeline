@@ -1,0 +1,111 @@
+dataset_path: data/eval_set.example.jsonl
+output_dir: outputs
+
+execution:
+  max_cases:
+  sleep_seconds: 0.2
+  request_timeout_seconds: 60
+
+metrics:
+  top_k_values: [1, 3, 5, 6, 10]
+  run_ragas: false
+  run_judge: false
+  baseline_chain: baseline
+  candidate_chain: candidate
+
+judge:
+  provider: http_workflow
+  endpoint: "https://your-rag-platform.example.com/v1/workflows/run"
+  api_key_env: JUDGE_API_KEY
+  user: "rag-eval-judge"
+  response_mode: blocking
+  prompt_input_key: prompt
+  input_text_key: input_text
+  answer_paths:
+    - data.outputs.ans
+    - data.outputs.answer
+    - data.outputs.text
+    - answer
+  timeout_seconds: 120
+  sleep_seconds: 0.2
+
+chains:
+  - name: baseline
+    provider: http_workflow
+    endpoint: "https://your-rag-platform.example.com/v1/workflows/run"
+    api_key_env: BASELINE_RAG_API_KEY
+    user: "rag-eval-baseline"
+    response_mode: blocking
+    question_input_key: query
+    inputs:
+      query: "{question}"
+    answer_paths:
+      - data.outputs.answer
+      - data.outputs.output
+      - data.outputs.text
+      - data.outputs.result
+      - answer
+    contexts_paths:
+      - data.outputs.ref_contents
+      - data.outputs.contexts
+      - data.outputs.retriever_resources
+      - data.outputs.source_documents
+      - data.outputs.references
+    retrieved_doc_ids_paths:
+      - data.outputs.ref_title
+      - data.outputs.reference_doc_ids
+      - data.outputs.retrieved_doc_ids
+    context_text_paths:
+      - content
+      - text
+      - page_content
+      - segment.content
+      - document.content
+    context_doc_id_paths:
+      - doc_id
+      - document_id
+      - dataset_document_id
+      - metadata.doc_id
+      - metadata.document_id
+      - metadata.file_name
+      - metadata.source
+
+  - name: candidate
+    provider: http_workflow
+    endpoint: "https://your-rag-platform.example.com/v1/workflows/run"
+    api_key_env: CANDIDATE_RAG_API_KEY
+    user: "rag-eval-candidate"
+    response_mode: blocking
+    question_input_key: query
+    inputs:
+      query: "{question}"
+    answer_paths:
+      - data.outputs.answer
+      - data.outputs.output
+      - data.outputs.text
+      - data.outputs.result
+      - answer
+    contexts_paths:
+      - data.outputs.ref_contents
+      - data.outputs.contexts
+      - data.outputs.retriever_resources
+      - data.outputs.source_documents
+      - data.outputs.references
+    retrieved_doc_ids_paths:
+      - data.outputs.ref_title
+      - data.outputs.reference_doc_ids
+      - data.outputs.retrieved_doc_ids
+    context_text_paths:
+      - content
+      - text
+      - page_content
+      - segment.content
+      - document.content
+    context_doc_id_paths:
+      - doc_id
+      - document_id
+      - dataset_document_id
+      - metadata.doc_id
+      - metadata.document_id
+      - metadata.file_name
+      - metadata.source
